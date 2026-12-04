@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whoopsies..</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Kalau sudah pakai Aktiv Grotesk (Adobe Fonts), tempel link yang sama dari index.html di sini -->
+
+  <style>
+    :root {
+      --page:  #faf5dc;
+      --brown: #614837;
+      --white: #f9f9f9;
+      --sans:  "aktiv-grotesk", "Aktiv Grotesk", "Inter", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--page);
+      color: var(--brown);
+      font-family: var(--sans);
+      text-align: center;
+    }
+
+    .face {
+      margin: 0 0 22px;
+      font-size: clamp(2rem, 6vw, 2.6rem);
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.7rem, 5vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    p {
+      margin: 0 0 28px;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .home-btn {
+      display: inline-block;
+      padding: 13px 38px;
+      background: var(--brown);
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: filter 0.15s;
+    }
+    .home-btn:hover { filter: brightness(1.15); }
+  </style>
+</head>
+<body>
+
+  <main>
+    <div class="face">X___X</div>
+    <h1>Whoopsies..</h1>
+    <p>Nothing to see here yet :(</p>
+    <!-- Pakai "/" (bukan index.html) supaya tombolnya selalu benar, dari alamat apa pun -->
+    <a class="home-btn" href="/">Back to Home</a>
+  </main>
+
+</body>
+</html>

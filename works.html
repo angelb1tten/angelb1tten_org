@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>angelb1tten.org</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+  <div class="site">
+
+    <! TOP BAR >
+    <header class="top">
+
+      <a class="logo" href="index.html">
+        <img src="images/clef-heart.png" alt="" onerror="this.style.display='none'">
+        <span class="logo-text">
+          <small>est. 2026 . 𖦹 ݁˖</small>
+          <strong>angelb1tten<br>.org</strong>
+        </span>
+      </a>
+
+      <nav class="menu">
+        <a href="about.html">About</a>
+        <a href="diary.html">Diary</a>
+        <a href="works.html">Works</a>
+        <a href="archive.html">Archive</a>
+        <a href="contact.html">Contact</a>
+        <a href="other.html">Other</a>
+      </nav>
+
+    </header>
+
+    <! SIDEBAR + CONTENT >
+    <div class="body">
+
+      <aside class="sidebar">
+
+        <h3>here you’ll find:</h3>
+        <ul class="pills">
+          <li>my works</li>
+          <li>MOA diary</li>
+          <li>scraps :/</li>
+          <li>all about<br>yours truly!</li>
+        </ul>
+
+        <h3 class="second">where to find me?</h3>
+        <ul class="pills social">
+          <li><a href="https://x.com/angelb1tten" target="_blank" rel="noopener">twt</a></li>
+          <li><a href="https://www.instagram.com/ange1bitten" target="_blank" rel="noopener">instagram</a></li>
+        </ul>
+        
+        <div class="star" id="star"></div> 
+        <h3 class="star-hint">Catch your star!</h3>
+
+
+      </aside>
+
+      <main class="content paged">
+
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+  <span></span><span></span>
+</button>
+        <input class="search" id="search" type="text" inputmode="search"
+       placeholder="search by month or year"
+       aria-label="Search works by month or year"
+       autocomplete="off" autocapitalize="off" spellcheck="false">
+
+<div id="worksList"></div>
+<nav class="pager" id="pager" aria-label="Pages"></nav>
+
+<!-- All your works live here (hidden). Copy one <figure> per work. -->
+<div id="worksData" hidden>
+
+  <figure class="work" data-date="2026-04-12" data-gallery="images/works/7thyeartvsoobin.jpeg, images/works/7thyeartvyeonjun.jpeg, images/works/7thyeartvbeomgyu.jpeg, images/works/7thyeartvtaehyun.jpeg, images/works/7thyeartvhyuka.jpeg">
+    <img src="images/works/7thyeartv.jpeg" alt="Project Name" loading="lazy">
+    <figcaption>7TH YEAR: Track Visuals<br>12 Apr 2026</figcaption>
+  </figure>
+
+  <figure class="work" data-date="2026-04-14">
+    <img src="images/works/aac.jpeg" alt="Project Name" loading="lazy">
+    <figcaption>anti-anxiety-club.com<br>14 Apr 2026</figcaption>
+  </figure>
+  
+    <figure class="work" data-date="2026-06-11">
+    <img src="images/works/beomkaiholic.png" alt="Project Name" loading="lazy">
+    <figcaption>beomkaiholic<br>11 Jun 2026</figcaption>
+  </figure>
+
+  <figure class="work" data-date="2026-06-13">
+    <img src="images/works/angelsighting.png" alt="Project Name" loading="lazy">
+    <figcaption>angel_sighting.avi<br>13 Jun 2026</figcaption>
+  </figure>
+  
+    <figure class="work" data-date="2026-11-25" data-gallery="images/works/angelbitebookback.jpeg" data-featured>
+    <img src="images/works/angelbitebookfront.jpeg" alt="Project Name" loading="lazy">
+    <figcaption>angel bite book cover<br>25 Nov 2026</figcaption>
+  </figure>
+  
+    <figure class="work" data-date="2026-11-28" data-gallery="images/works/etchedbookback.png" data-featured>
+    <img src="images/works/etchedbookfront.png" alt="Project Name" loading="lazy">
+    <figcaption>etched book cover<br>28 Nov 2026</figcaption>
+  </figure>
+
+  <figure class="work" data-date="2026-12-01" data-gallery="images/works/kaipcback.png" data-featured>
+    <img src="images/works/kaipcfront.png" alt="Project Name" loading="lazy">
+    <figcaption>stw jkt freebies (pc)<br>01 Dec 2026</figcaption>
+  </figure>
+  <!-- copy more -->
+</div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    const starImages = [
+      "images/star-01.png",
+      "images/star-02.png",
+      "images/star-03.png",
+      "images/star-04.png",
+      "images/star-05.png"
+    ];
+
+   const star = document.getElementById("star");
+  let lastPick = -1;
+
+  function pickRandomImage() {
+    let i;
+    do {
+      i = Math.floor(Math.random() * starImages.length);
+    } while (i === lastPick && starImages.length > 1);   // biar tidak sama 2x berturut-turut
+    lastPick = i;
+    return starImages[i];
+  }
+
+  function showStarImage(stillValid) {
+    const src = pickRandomImage();
+    const img = new Image();
+    img.onload = function () {
+      if (!stillValid || stillValid()) {
+        star.style.backgroundImage = 'url("' + src + '")';
+      }
+    };
+    img.src = src;
+  }
+
+  function clearStar() {
+    star.style.backgroundImage = "";
+  }
+
+  /* Hover/touch */
+  const isTouch = window.matchMedia("(hover: none)").matches;
+
+  if (isTouch) {
+    star.addEventListener("click", function () { showStarImage(); });
+  } else {
+    star.addEventListener("mouseenter", function () {
+      showStarImage(function () { return star.matches(":hover"); });
+    });
+    star.addEventListener("mouseleave", clearStar);
+  }
+
+  /* HAMBURGER / DRAWER (mobile) */
+  const menuBtn = document.getElementById("menuBtn");
+  const sidebar = document.querySelector(".sidebar");
+
+  function openMenu() {
+    sidebar.classList.add("open");
+    menuBtn.setAttribute("aria-expanded", "true");
+  }
+
+  function closeMenu() {
+    if (!sidebar.classList.contains("open")) return;
+    sidebar.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    clearStar();
+  }
+
+  menuBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    sidebar.classList.contains("open") ? closeMenu() : openMenu();
+  });
+
+  document.addEventListener("click", function (e) { 
+    if (!sidebar.contains(e.target)) closeMenu();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeMenu();
+  });
+
+  window.addEventListener("load", function () {
+    const works = document.querySelector(".works");
+    if (window.matchMedia("(max-width: 760px)").matches) {
+      works.scrollLeft = (works.scrollWidth - works.clientWidth) / 2;
+    }
+  });
+</script>
+
+<script src="pages.js"></script>
+
+<script src="gallery.js"></script>
+
+</body>
+
+</html>

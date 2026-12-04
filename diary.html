@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>angelb1tten.org</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+  <div class="site">
+
+    <! TOP BAR >
+    <header class="top">
+
+      <a class="logo" href="index.html">
+        <img src="images/clef-heart.png" alt="" onerror="this.style.display='none'">
+        <span class="logo-text">
+          <small>est. 2026 . 𖦹 ݁˖</small>
+          <strong>angelb1tten<br>.org</strong>
+        </span>
+      </a>
+
+      <nav class="menu">
+        <a href="about.html">About</a>
+        <a href="diary.html">Diary</a>
+        <a href="works.html">Works</a>
+        <a href="archive.html">Archive</a>
+        <a href="contact.html">Contact</a>
+        <a href="other.html">Other</a>
+      </nav>
+
+    </header>
+
+    <! SIDEBAR + CONTENT >
+    <div class="body">
+
+      <aside class="sidebar">
+
+        <h3>here you’ll find:</h3>
+        <ul class="pills">
+          <li>my works</li>
+          <li>MOA diary</li>
+          <li>scraps :/</li>
+          <li>all about<br>yours truly!</li>
+        </ul>
+
+        <h3 class="second">where to find me?</h3>
+        <ul class="pills social">
+          <li><a href="https://x.com/angelb1tten" target="_blank" rel="noopener">twt</a></li>
+          <li><a href="https://www.instagram.com/ange1bitten" target="_blank" rel="noopener">instagram</a></li>
+        </ul>
+        
+        <div class="star" id="star"></div> 
+        <h3 class="star-hint">Catch your star!</h3>
+
+
+      </aside>
+
+      <main class="content paged">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+  <span></span><span></span>
+</button>
+        <h1>My MOA Diary</h1>
+
+
+<! ONE DIARY ENTRY >
+<div id="diaryList"></div>
+<nav class="pager" id="pager" aria-label="Pages"></nav>
+
+<div id="diaryData" hidden>
+
+  <article class="entry" data-date="2026-12-02">
+    <time class="entry-date">Wed, 2 dec 2026</time>
+    <h2 class="entry-title">First time creating a blog kinda nervous..</h2>
+    <p>discovered an amazing site called neocities.org today! sooo why not spend hours trying out smth new with millions of college deadlines and exams ahead?</p>
+    <p>no seriously this website is so goated it even has basic tutorials for html that you can learn for free?? how did i not find this website sooner omg</p>
+    <p>unfortunately due to skill issues i had to grab some help from claude to code some of the html and layouting :'D i promise the ui/ux design, concept, and contents are fully human made!</p>
+    <p>i started by trying out the free tutorials, looking for inspos from other blogs, sketching out the website layout and creating the visuals in figma, then uploaded them to claude to help with the code, and finally making my own changes.</p>
+    <img class="post-img" src="images/diary/pic1.png" alt="" loading="lazy">
+    <p>as you can see i also made a separate frame for mobile view because at the start it was SO messy. luckily it was an easy fix and now it's both desktop and mobile friendly! try it out :p</p>
+    <p>i feel proud about the "catch the star" feature that shows a random member once you hover on it (or click in mobile) in particular. my already busy brain suddenly came up with that and ngl i myself didnt know how &#129335;</p>
+  </article>
+
+   <article class="entry" data-date="2026-12-03">
+     <time class="entry-date">Thu, 3 dec 2026</time>
+     <h2 class="entry-title">Seeing my five in March ⭐</h2>
+     <p>wow oh my god i still cant believe i just secured tickets to watch tubatu perform in Jakarta.. after 7 years 🥹 and i'll have so many ppl to look forward meeting with! im superrr excited to exchange and give out freebies, might be even more excited abt that than meeting the boys LMAO</p>
+  </article>
+
+</div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    const starImages = [
+      "images/star-01.png",
+      "images/star-02.png",
+      "images/star-03.png",
+      "images/star-04.png",
+      "images/star-05.png"
+    ];
+
+   const star = document.getElementById("star");
+  let lastPick = -1;
+
+  function pickRandomImage() {
+    let i;
+    do {
+      i = Math.floor(Math.random() * starImages.length);
+    } while (i === lastPick && starImages.length > 1);   // biar tidak sama 2x berturut-turut
+    lastPick = i;
+    return starImages[i];
+  }
+
+  function showStarImage(stillValid) {
+    const src = pickRandomImage();
+    const img = new Image();
+    img.onload = function () {
+      if (!stillValid || stillValid()) {
+        star.style.backgroundImage = 'url("' + src + '")';
+      }
+    };
+    img.src = src;
+  }
+
+  function clearStar() {
+    star.style.backgroundImage = "";
+  }
+
+  /* Hover/touch */
+  const isTouch = window.matchMedia("(hover: none)").matches;
+
+  if (isTouch) {
+    star.addEventListener("click", function () { showStarImage(); });
+  } else {
+    star.addEventListener("mouseenter", function () {
+      showStarImage(function () { return star.matches(":hover"); });
+    });
+    star.addEventListener("mouseleave", clearStar);
+  }
+
+  /* HAMBURGER / DRAWER (mobile) */
+  const menuBtn = document.getElementById("menuBtn");
+  const sidebar = document.querySelector(".sidebar");
+
+  function openMenu() {
+    sidebar.classList.add("open");
+    menuBtn.setAttribute("aria-expanded", "true");
+  }
+
+  function closeMenu() {
+    if (!sidebar.classList.contains("open")) return;
+    sidebar.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    clearStar();                                  // bintang kembali putih saat drawer ditutup
+  }
+
+  menuBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    sidebar.classList.contains("open") ? closeMenu() : openMenu();
+  });
+
+  document.addEventListener("click", function (e) {   // pencet di luar drawer = tutup
+    if (!sidebar.contains(e.target)) closeMenu();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeMenu();
+  });
+
+  window.addEventListener("load", function () {
+    const works = document.querySelector(".works");
+    if (window.matchMedia("(max-width: 760px)").matches) {
+      works.scrollLeft = (works.scrollWidth - works.clientWidth) / 2;
+    }
+  });
+</script>
+
+</body>
+<script src="pages.js"></script>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>angelb1tten.org</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+  <div class="site">
+
+    <! TOP BAR >
+    <header class="top">
+
+      <a class="logo" href="index.html">
+        <img src="images/clef-heart.png" alt="" onerror="this.style.display='none'">
+        <span class="logo-text">
+          <small>est. 2026 . 𖦹 ݁˖</small>
+          <strong>angelb1tten<br>.org</strong>
+        </span>
+      </a>
+
+      <nav class="menu">
+        <a href="about.html">About</a>
+        <a href="diary.html">Diary</a>
+        <a href="works.html">Works</a>
+        <a href="archive.html">Archive</a>
+        <a href="contact.html">Contact</a>
+        <a href="other.html">Other</a>
+      </nav>
+
+    </header>
+
+    <! SIDEBAR + CONTENT >
+    <div class="body">
+
+      <aside class="sidebar">
+
+        <h3>here you’ll find:</h3>
+        <ul class="pills">
+          <li>my works</li>
+          <li>MOA diary</li>
+          <li>scraps :/</li>
+          <li>all about<br>yours truly!</li>
+        </ul>
+
+        <h3 class="second">where to find me?</h3>
+        <ul class="pills social">
+          <li><a href="https://x.com/angelb1tten" target="_blank" rel="noopener">twt</a></li>
+          <li><a href="https://www.instagram.com/ange1bitten" target="_blank" rel="noopener">instagram</a></li>
+        </ul>
+        
+        <div class="star" id="star"></div> 
+        <h3 class="star-hint">Catch your star!</h3>
+
+
+      </aside>
+
+      <main class="content">
+
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+  <span></span><span></span>
+</button>
+        <h1>Tell me anything!</h1>
+
+<form class="contact-box" id="contactForm"
+      action="https://formsubmit.co/angelbitten304@gmail.com" method="POST">
+
+  <div class="field-row">
+    <div class="field">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" placeholder="your name" required>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="name@example.com" required>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="message">Message</label>
+    <textarea id="message" name="message" placeholder="what's up?" required></textarea>
+  </div>
+
+  <!-- Pengaturan FormSubmit (jangan dihapus) -->
+  <input type="hidden" name="_subject" value="New message from angelb1tten.org">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <button type="submit" class="send-btn" id="sendBtn">Send</button>
+  <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+</form>
+
+<div class="reach">
+  <p>Or reach out to me at:</p>
+  <p>email - angelbitten304@gmail.com</p>
+  <p>twt dm - @angelb1tten</p>
+</div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    const starImages = [
+      "images/star-01.png",
+      "images/star-02.png",
+      "images/star-03.png",
+      "images/star-04.png",
+      "images/star-05.png"
+    ];
+
+   const star = document.getElementById("star");
+  let lastPick = -1;
+
+  function pickRandomImage() {
+    let i;
+    do {
+      i = Math.floor(Math.random() * starImages.length);
+    } while (i === lastPick && starImages.length > 1);   // biar tidak sama 2x berturut-turut
+    lastPick = i;
+    return starImages[i];
+  }
+
+  function showStarImage(stillValid) {
+    const src = pickRandomImage();
+    const img = new Image();
+    img.onload = function () {
+      if (!stillValid || stillValid()) {
+        star.style.backgroundImage = 'url("' + src + '")';
+      }
+    };
+    img.src = src;
+  }
+
+  function clearStar() {
+    star.style.backgroundImage = "";
+  }
+
+  /* Hover/touch */
+  const isTouch = window.matchMedia("(hover: none)").matches;
+
+  if (isTouch) {
+    star.addEventListener("click", function () { showStarImage(); });
+  } else {
+    star.addEventListener("mouseenter", function () {
+      showStarImage(function () { return star.matches(":hover"); });
+    });
+    star.addEventListener("mouseleave", clearStar);
+  }
+
+  /* HAMBURGER / DRAWER (mobile) */
+  const menuBtn = document.getElementById("menuBtn");
+  const sidebar = document.querySelector(".sidebar");
+
+  function openMenu() {
+    sidebar.classList.add("open");
+    menuBtn.setAttribute("aria-expanded", "true");
+  }
+
+  function closeMenu() {
+    if (!sidebar.classList.contains("open")) return;
+    sidebar.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    clearStar();                                  // bintang kembali putih saat drawer ditutup
+  }
+
+  menuBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    sidebar.classList.contains("open") ? closeMenu() : openMenu();
+  });
+
+  document.addEventListener("click", function (e) {   // pencet di luar drawer = tutup
+    if (!sidebar.contains(e.target)) closeMenu();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeMenu();
+  });
+
+  window.addEventListener("load", function () {
+    const works = document.querySelector(".works");
+    if (window.matchMedia("(max-width: 760px)").matches) {
+      works.scrollLeft = (works.scrollWidth - works.clientWidth) / 2;
+    }
+  });
+</script>
+
+<script>
+  const form = document.getElementById("contactForm");
+  const btn = document.getElementById("sendBtn");
+  const statusEl = document.getElementById("formStatus");
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+    statusEl.textContent = "";
+    statusEl.className = "form-status";
+
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/angelbitten304@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      const data = await res.json();
+
+      if (res.ok && data.success !== "false") {
+        statusEl.textContent = "Sent! I'll reach back to you asap ♥";
+        statusEl.classList.add("ok");
+        form.reset();
+      } else {
+        throw new Error("failed");
+      }
+    } catch (err) {
+      statusEl.textContent = "Oops, something went wrong. Please email me directly instead!";
+      statusEl.classList.add("err");
+    }
+
+    btn.disabled = false;
+    btn.textContent = "Send";
+  });
+</script>
+
+</body>
+</html>

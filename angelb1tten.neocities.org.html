@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>angelb1tten.org</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+  <div class="site">
+
+    <! TOP BAR >
+    <header class="top">
+
+      <a class="logo" href="index.html">
+        <img src="images/clef-heart.png" alt="" onerror="this.style.display='none'">
+        <span class="logo-text">
+          <small>est. 2026 . 𖦹 ݁˖</small>
+          <strong>angelb1tten<br>.org</strong>
+        </span>
+      </a>
+
+      <nav class="menu">
+        <a href="about.html">About</a>
+        <a href="diary.html">Diary</a>
+        <a href="works.html">Works</a>
+        <a href="archive.html">Archive</a>
+        <a href="contact.html">Contact</a>
+        <a href="other.html">Other</a>
+      </nav>
+
+    </header>
+
+    <! SIDEBAR + CONTENT >
+    <div class="body">
+
+      <aside class="sidebar">
+
+        <h3>here you’ll find:</h3>
+        <ul class="pills">
+          <li>my works</li>
+          <li>MOA diary</li>
+          <li>scraps :/</li>
+          <li>all about<br>yours truly!</li>
+        </ul>
+
+        <h3 class="second">where to find me?</h3>
+        <ul class="pills social">
+          <li><a href="https://x.com/angelb1tten" target="_blank" rel="noopener">twt</a></li>
+          <li><a href="https://www.instagram.com/ange1bitten" target="_blank" rel="noopener">instagram</a></li>
+        </ul>
+        
+        <div class="star" id="star"></div> 
+        <h3 class="star-hint">Catch your star!</h3>
+
+
+      </aside>
+
+      <main class="content">
+
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+  <span></span><span></span>
+</button>
+        <h1>Welcome to angelb1tten’s<br>MOA diary! ˚.⋆꒰১ ໒꒱⋆.˚</h1>
+        <p class="intro">
+          In this blog, i will write all about my experiences as a moa and showcase
+          my graphic design works that are related to Tomorrow X Together &hearts;
+        </p>
+
+        <h2>Featured Works</h2>
+
+        <!-- To change a work: swap the img src, the project name and the dat -->
+        <div class="works">
+
+          <figure>
+            <img src="images/placeholder.svg" alt="Project Name">
+            <figcaption>Project Name<br>Date</figcaption>
+          </figure>
+
+          <figure>
+            <img src="images/placeholder.svg" alt="Project Name">
+            <figcaption>Project Name<br>Date</figcaption>
+          </figure>
+          
+          <figure>
+            <img src="images/placeholder.svg" alt="Project Name">
+            <figcaption>Project Name<br>Date</figcaption>
+          </figure>
+          
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    const starImages = [
+      "images/star-01.png",
+      "images/star-02.png",
+      "images/star-03.png",
+      "images/star-04.png",
+      "images/star-05.png"
+    ];
+
+   const star = document.getElementById("star");
+  let lastPick = -1;
+
+  function pickRandomImage() {
+    let i;
+    do {
+      i = Math.floor(Math.random() * starImages.length);
+    } while (i === lastPick && starImages.length > 1);   // biar tidak sama 2x berturut-turut
+    lastPick = i;
+    return starImages[i];
+  }
+
+  function showStarImage(stillValid) {
+    const src = pickRandomImage();
+    const img = new Image();
+    img.onload = function () {
+      if (!stillValid || stillValid()) {
+        star.style.backgroundImage = 'url("' + src + '")';
+      }
+    };
+    img.src = src;
+  }
+
+  function clearStar() {
+    star.style.backgroundImage = "";
+  }
+
+  /* Hover/touch */
+  const isTouch = window.matchMedia("(hover: none)").matches;
+
+  if (isTouch) {
+    star.addEventListener("click", function () { showStarImage(); });
+  } else {
+    star.addEventListener("mouseenter", function () {
+      showStarImage(function () { return star.matches(":hover"); });
+    });
+    star.addEventListener("mouseleave", clearStar);
+  }
+
+  /* HAMBURGER / DRAWER (mobile) */
+  const menuBtn = document.getElementById("menuBtn");
+  const sidebar = document.querySelector(".sidebar");
+
+  function openMenu() {
+    sidebar.classList.add("open");
+    menuBtn.setAttribute("aria-expanded", "true");
+  }
+
+  function closeMenu() {
+    if (!sidebar.classList.contains("open")) return;
+    sidebar.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    clearStar();                                  // bintang kembali putih saat drawer ditutup
+  }
+
+  menuBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    sidebar.classList.contains("open") ? closeMenu() : openMenu();
+  });
+
+  document.addEventListener("click", function (e) {   // pencet di luar drawer = tutup
+    if (!sidebar.contains(e.target)) closeMenu();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeMenu();
+  });
+
+  window.addEventListener("load", function () {
+    const works = document.querySelector(".works");
+    if (window.matchMedia("(max-width: 760px)").matches) {
+      works.scrollLeft = (works.scrollWidth - works.clientWidth) / 2;
+    }
+  });
+</script>
+
+<script>
+  (function () {
+    /* ===== PENGATURAN ===== */
+    var MODE  = "flag";   // "flag"   = karya yang ditandai data-featured
+                          // "month"  = semua karya bulan ini (otomatis)
+                          // "latest" = karya terbaru
+    var COUNT = 3;        // jumlah karya yang tampil di home
+
+    var box = document.querySelector(".works");
+    if (!box) return;
+
+    fetch("works.html")
+      .then(function (r) { if (!r.ok) throw new Error("no works"); return r.text(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var all = Array.prototype.slice.call(doc.querySelectorAll("#worksData .work"));
+
+        all.sort(function (a, b) {
+          return (b.getAttribute("data-date") || "").localeCompare(a.getAttribute("data-date") || "");
+        });
+
+        var picks = all;
+        if (MODE === "flag") {
+          picks = all.filter(function (el) { return el.hasAttribute("data-featured"); });
+        } else if (MODE === "month") {
+          var now = new Date();
+          var key = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+          picks = all.filter(function (el) {
+            return (el.getAttribute("data-date") || "").indexOf(key) === 0;
+          });
+        }
+
+        if (!picks.length) picks = all;
+        picks = picks.slice(0, COUNT);
+        if (!picks.length) return;
+
+        box.innerHTML = "";
+        picks.forEach(function (el) { box.appendChild(document.importNode(el, true)); });
+
+        /* mobile: mulai dari tengah lagi setelah isinya berganti */
+        if (window.matchMedia("(max-width: 760px)").matches) {
+          box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
+        }
+      })
+      .catch(function () { /* gagal memuat: placeholder tetap tampil */ });
+  })();
+</script>
+
+<script src="gallery.js"></script>
+
+</body>
+</html>
